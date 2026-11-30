@@ -1,0 +1,9 @@
+torch==2.14.1
+transformers==5.22.1
+peft==0.21.2
+datasets==4.8.5
+jiwer==4.0.0
+accelerate
+huggingface_hub
+matplotlib
+numpy
