@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+maintnorm_repo/
+*.safetensors
+*.bin
+*.zip
+lora_checkpoints/
+lora_trial/
