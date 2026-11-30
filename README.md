@@ -1,11 +1,11 @@
-[github_portfolio_readme.md](https://github.com/user-attachments/files/35597566/github_portfolio_readme.md)
+
 # Industrial Maintenance Work-Order Normalisation with LoRA (`Qwen2.5-1.5B-Instruct`)
 
 [![Hugging Face Model](https://img.shields.io/badge/HuggingFace-Model-yellow.svg)](https://huggingface.co/Moh-Elboghdadi/qwen2.5-1.5b-maintnorm)
 [![Base Model](https://img.shields.io/badge/Base-Qwen2.5--1.5B--Instruct-blue.svg)](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
 [![Dataset](https://img.shields.io/badge/Dataset-MaintNorm%20(MIT)-green.svg)](https://github.com/nlp-tlp/maintnorm)
 
-Parameter-efficient fine-tuning (LoRA) of **Qwen2.5-1.5B-Instruct** to normalise and mask noisy industrial maintenance work-order (MWO) short texts—explicitly evaluated for **cross-company generalisation** on an unseen organisation.
+Parameter-efficient Supervised Fine-Tuning (SFT / LoRA) of **Qwen2.5-1.5B-Instruct** to normalise and mask noisy industrial maintenance work-order (MWO) short texts—explicitly evaluated for **cross-company generalisation** on an unseen organisation.
 
 **Live Model on Hugging Face:** [`Moh-Elboghdadi/qwen2.5-1.5b-maintnorm`](https://huggingface.co/Moh-Elboghdadi/qwen2.5-1.5b-maintnorm)
 
@@ -26,7 +26,7 @@ Parameter-efficient fine-tuning (LoRA) of **Qwen2.5-1.5B-Instruct** to normalise
 
 Trained exclusively on **Companies A & B** (6,289 deduplicated, leakage-free records) and evaluated under identical greedy decoding (`do_sample=False`, `max_new_tokens=64`, single-line truncation) against three baselines on in-distribution (**Companies A+B**, $n=800$) and unseen (**Company C**, $n=400$) test splits.
 
-![Main System Comparison](figures/fig_main_comparison.png)
+![Main System Comparison](fig_main_comparison.png)
 
 ### In-Distribution (`test_ab`, $n = 800$)
 | System | Exact Match $\uparrow$ | WER $\downarrow$ | ERR $\uparrow$ | No-Tag WER $\downarrow$ | Vocab Types (Ref: 711) | Throughput (rec/s) |
@@ -46,7 +46,7 @@ Trained exclusively on **Companies A & B** (6,289 deduplicated, leakage-free rec
 
 **Highlights:**
 - **+0.455 ERR & +0.468 Exact Match** over 20-shot prompting on an unseen company (194 wins vs. 7 regressions).
-- **2.5$\times$ faster inference** than 20-shot prompting (13.18 vs. 5.25 records/s on a Tesla T4) with an adapter size of only **8.35 MB** (2.18M trainable parameters, 0.141% of the 1.5B base model).
+- **2.5× faster inference** than 20-shot prompting (13.18 vs. 5.25 records/s on a Tesla T4) with an adapter size of only **8.35 MB** (2.18M trainable parameters, 0.141% of the 1.5B base model).
 - **Vocabulary consolidation:** collapses 1,027 raw word variants on unseen Company C down to 691 (near the 669 reference types), improving downstream search and analytics.
 
 ---
@@ -58,7 +58,7 @@ Trained exclusively on **Companies A & B** (6,289 deduplicated, leakage-free rec
 - **Training:** 3 epochs (591 steps), effective batch size 32, learning rate `2e-4`, `max_length=160`, total runtime **18.76 minutes**.
 - **Metrics:** Exact Match, corpus-level edit-distance Word Error Rate (`jiwer.wer`), Error Reduction Rate ($\text{ERR} = 1 - \text{WER}_{\text{model}} / \text{WER}_{\text{copy}}$), tag-stripped WER, distinct word-type reduction, and inference throughput.
 
-![LoRA Training and Validation Loss](figures/fig_loss_curve.png)
+![LoRA Training and Validation Loss](fig_loss_curve.png)
 
 ---
 
@@ -68,7 +68,7 @@ Manual categorisation of 50 sampled LoRA errors on `test_c` identified two prima
 1. **Masking tag convention shift (38%):** Company C uses leading pure numeric asset IDs (e.g., `526`, `5635`, `7897`) rather than Companies A/B's alphanumeric IDs (`XH531`), causing LoRA to predict `<num>` instead of `<id>` (accounting for 6 of the 7 total regressions against 20-shot).
 2. **Unseen domain abbreviations (28%):** Site-specific shorthand such as `D/line` (*dragline*) or `W/Place` (*workplace*) occasionally expands to more common general-English phrases.
 
-![LoRA Error Breakdown on Unseen Company C](figures/fig_error_breakdown.png)
+![LoRA Error Breakdown on Unseen Company C](fig_error_breakdown.png)
 
 ---
 
