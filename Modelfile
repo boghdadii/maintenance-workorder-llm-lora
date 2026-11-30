@@ -1,0 +1,3 @@
+FROM ./maintnorm-model
+SYSTEM """Normalise the industrial maintenance work-order note into clean, lowercase standard English. Expand abbreviations, fix spelling, and mask asset IDs as <id>, numbers as <num>, and sensitive terms as <sensitive>. Output ONLY the normalised line with no explanation."""
+PARAMETER temperature 0
